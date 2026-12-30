@@ -1,0 +1,22 @@
+**Bezplatná open-source aplikace na evidenci tržeb v EET 2.0.** Vyfotíte účtenku, potvrdíte částku a tržba odejde do EET. Bez reklam, bez účtu, bez sběru dat. Co přesně kam odchází, popisuje [README](https://github.com/danielkrutis/EETfotak#kam-co-odchází-a-co-se-nikam-neposílá).
+
+## Ke stažení
+
+- **Android:** `EET-Fotak-…-android-univerzalni.apk` funguje na všech telefonech.
+  Menší `arm64` je pro telefony zhruba od roku 2017, `starsi-armv7` pro starší.
+  [Návod k instalaci](https://github.com/danielkrutis/EETfotak#instalace-na-android)
+- **iPhone / iPad:** `EET-Fotak-…-ios-nepodepsane.ipa` se instaluje přes AltStore nebo Sideloadly,
+  [návod je v README](https://github.com/danielkrutis/EETfotak#instalace-na-iphone).
+  Pokud tu balíček pro iOS ještě není, sestavuje se. Na Macy na GitHubu se občas čeká.
+
+> 🍏 **Na iPhonu je to zatím otrava:** bez placeného účtu u Applu (99 USD ročně) není možná
+> normální instalace. Poprvé potřebujete počítač a kabel a podpis platí jen 7 dní
+> (AltStore ho obnovuje sám přes Wi-Fi). Verze pro iOS navíc zatím nebyla vyzkoušená na skutečném zařízení.
+> **Když bude dost zájemců, rád zaplatím Apple a dám aplikaci do App Storu.**
+> Dejte vědět v [Issues](https://github.com/danielkrutis/EETfotak/issues).
+
+Než začnete naostro, vyzkoušejte si aplikaci v **Testovacím režimu** (Nastavení). Odesílá na testovací server Finanční správy a nic se neeviduje.
+
+Kontrolní součty SHA-256 jsou v souborech `SHA256SUMS-*.txt`. Všechny balíčky sestavil GitHub Actions přímo z tohoto zdrojového kódu.
+
+⚠️ Používáte na vlastní odpovědnost, bez záruky. Za evidenci tržeb odpovídá podnikatel.
