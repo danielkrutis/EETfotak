@@ -49,7 +49,7 @@ a zkontrolovat si ho může kdokoli.
   účet (standardní český formát QR Platba / SPAYD). Platit jde v CZK nebo
   v EUR. Kurz eura aplikace bere z ČNB.
 - **Doklad e-mailem.** Když zákazník zadá e-mail, doklad mu přijde
-  z **vaší vlastní** e-mailové schránky přes SMTP. Kopii můžete dostávat i vy.
+  z **vaší vlastní** e-mailové schránky (Seznam, Gmail, firemní…), kterou si zadáte v Nastavení. Autoři aplikace žádný poštovní server nemají a přes nás nic neteče. Kopii můžete dostávat i vy.
   K dokladu jde přiložit fotku faktury.
 - **Plátce i neplátce DPH.** Neplátce dostane „Doklad o přijetí platby“.
   Plátce dostane zjednodušený daňový doklad se sazbou DPH (do 10 000 Kč).
@@ -75,7 +75,7 @@ složce [`lib/`](lib/), třeba hledáním `https://`.
 | **Finanční správa – EET**: `trzbyeet.gov.cz` (ostrý provoz) nebo `pg.trzbyeet.gov.cz` (testovací) | při odeslání tržby | Datová zpráva EET: vaše DIČ, označení provozovny a pokladny, pořadové číslo dokladu, datum, čas a částka. K ní elektronický podpis a **veřejná** část vašeho certifikátu. | Zákonná povinnost, kvůli které aplikace existuje |
 | **ARES**: `ares.gov.cz` | jen po ťuknutí na „Načíst z ARES“ | jen IČO, které zadáte | Doplnění názvu, sídla a DIČ z veřejného rejstříku |
 | **ČNB**: `cnb.cz` | jen u QR platby v eurech | nic, jen se stáhne veřejný kurzovní lístek | Přepočet EUR na CZK |
-| **Váš e-mailový server** (SMTP, který si sami nastavíte) | jen při posílání dokladu e-mailem | doklad, adresa zákazníka, případně fotka faktury | Doručení dokladu zákazníkovi a kopie vám |
+| **Vaše vlastní e-mailová schránka** (SMTP, který si každý uživatel nastaví sám, např. Seznam nebo Gmail; autoři aplikace žádný nemají) | jen při posílání dokladu e-mailem | doklad, adresa zákazníka, případně fotka faktury | Doručení dokladu zákazníkovi a kopie vám |
 
 **Co se nikam neposílá:**
 
