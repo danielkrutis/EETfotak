@@ -124,7 +124,13 @@ jobs:
             ## Ke stažení
             - **Android:** `EET-Fotak-…-android-univerzalni.apk` funguje na všech telefonech.
               Menší `arm64` je pro telefony zhruba od roku 2017, `starsi-armv7` pro starší.
-            - **iPhone:** `EET-Fotak-…-ios-nepodepsane.ipa` – instalace přes AltStore nebo Sideloadly,
-              návod v [README](https://github.com/${{ github.repository }}#iphone).
+            - **iPhone / iPad:** `EET-Fotak-…-ios-nepodepsane.ipa` – instalace přes AltStore nebo Sideloadly,
+              návod v [README](https://github.com/${{ github.repository }}#instalace-na-iphone).
+
+            > 🍏 **Na iPhonu je to zatím otrava:** Apple bez placeného účtu (99 USD/rok) nedovolí
+            > normální instalaci, takže je potřeba poprvé počítač a kabel a podpis platí jen 7 dní
+            > (AltStore ho obnovuje sám přes Wi-Fi). Verze pro iOS navíc nebyla vyzkoušená na skutečném zařízení.
+            > **Když bude dost zájemců, rád zaplatím Apple a dám aplikaci do App Storu** –
+            > dejte vědět v [Issues](https://github.com/${{ github.repository }}/issues).
 
             Kontrolní součty SHA-256 jsou v souborech `SHA256SUMS-*.txt`.

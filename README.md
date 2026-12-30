@@ -186,23 +186,50 @@ každého sestavení je veřejně vidět v záložce *Actions*.
 
 ## Instalace na iPhone
 
-Apple jen tak nepovoluje instalaci aplikací mimo App Store. Do App Store
-aplikaci nedáváme (stojí to 99 USD ročně a prochází se schvalováním).
-Na stránce Releases je proto **nepodepsaný** balíček
-`EET-Fotak-…-ios-nepodepsane.ipa`, který si podepíšete vlastním Apple ID:
+### Upřímně předem: na iPhonu je to zatím otrava
 
-1. Na počítač (Windows nebo Mac) nainstalujte
-   [**AltStore**](https://altstore.io) nebo [**Sideloadly**](https://sideloadly.io).
-2. Připojte iPhone kabelem a v programu vyberte stažené `.ipa`.
+Na Androidu si aplikaci stáhnete a nainstalujete, hotovo. Apple to nedovolí.
+Aplikace se na iPhone nebo iPad smí dostat jen z App Storu, nebo když ji
+podepíšete svým Apple ID **z počítače**. Do App Storu (a do TestFlightu, kde
+by stačilo ťuknout na odkaz) se dá jen s placeným vývojářským účtem za
+**99 USD ročně**, a to včetně bezplatných aplikací.
+
+Pro bezplatný hobby projekt to zatím neplatíme. Pro vás to znamená:
+
+- **Poprvé potřebujete počítač a kabel.** Pak už to jde přes Wi-Fi.
+- **Podpis s bezplatným Apple ID platí jen 7 dní.** Pak aplikace přestane
+  startovat a je potřeba ji podepsat znovu. AltStore to dělá sám na pozadí,
+  když je počítač zapnutý a ve stejné Wi-Fi. Data v aplikaci zůstávají.
+- **Verze pro iOS zatím nebyla vyzkoušená na skutečném zařízení.**
+
+> 🍏 **Když bude dost zájemců, rád zaplatím Apple a dám aplikaci do App Storu.**
+> Pak se bude instalovat normálně jedním ťuknutím. Jestli o to stojíte, dejte
+> 👍 nebo napište do [Issues](../../issues) („Chci EET Foťák v App Storu“).
+> Pomůže i zpráva, že vám verze nainstalovaná podle návodu níže funguje
+> (nebo nefunguje).
+
+### Postup (Windows nebo Mac)
+
+Na stránce [Releases](../../releases/latest) je **nepodepsaný** balíček
+`EET-Fotak-…-ios-nepodepsane.ipa`, který si podepíšete svým Apple ID
+(stačí bezplatné):
+
+1. Na počítač nainstalujte [**AltStore**](https://altstore.io), který umí
+   automaticky obnovovat podpis, nebo jednodušší
+   [**Sideloadly**](https://sideloadly.io). Na Windows k nim patří
+   iTunes a iCloud **staženy z webu Applu, ne z Microsoft Storu**.
+2. Připojte iPhone kabelem, potvrďte *Důvěřovat tomuto počítači* a v programu
+   vyberte stažené `.ipa`. V iTunes rovnou zapněte *Synchronizovat přes Wi-Fi*,
+   aby příště nebyl kabel potřeba.
 3. Přihlaste se svým Apple ID. Program aplikaci podepíše a nahraje do telefonu.
    Apple ID slouží jen k podpisu u Applu, my ho nevidíme.
 4. V iPhonu otevřete *Nastavení → Obecné → Správa VPN a zařízení* a nastavte,
    že svému Apple ID jako vývojáři důvěřujete. Na iOS 16 a novějších ještě
    zapněte *Nastavení → Soukromí a zabezpečení → Režim pro vývojáře*.
-5. **S bezplatným Apple ID platí podpis jen 7 dní** a pak je potřeba aplikaci
-   podepsat znovu. AltStore to umí dělat automaticky, když je počítač ve stejné
-   Wi-Fi. S placeným vývojářským účtem platí podpis rok. Data v aplikaci se při
-   novém podpisu nesmažou.
+5. V aplikaci zapněte v Nastavení **Testovací režim** a zkuste odeslat
+   zkušební tržbu. Když se objeví FIK, funguje všechno včetně podpisu.
+6. Po 7 dnech: AltStore podpis obnoví sám. Se Sideloadly stačí zopakovat
+   krok 2 (přes Wi-Fi, bez kabelu).
 
 Aplikace potřebuje **iOS 15.5** nebo novější.
 
