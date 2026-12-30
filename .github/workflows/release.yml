@@ -9,6 +9,10 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: 'Mac pro iOS build (když je macos-15 přetížený, zkus macos-14)'
+        default: macos-15
 
 permissions:
   contents: write
@@ -82,7 +86,7 @@ jobs:
   ios:
     needs: test
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
-    runs-on: macos-15
+    runs-on: ${{ inputs.mac || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
