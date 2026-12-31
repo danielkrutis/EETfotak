@@ -10,8 +10,8 @@
 
 > 🍏 **Na iPhonu je to zatím otrava:** bez placeného účtu u Applu (99 USD ročně) není možná
 > normální instalace. Poprvé potřebujete počítač a kabel a podpis platí jen 7 dní
-> (AltStore ho obnovuje sám přes Wi-Fi). Verze pro iOS je čerstvá: na iPadu s iPadOS 26.5 jde nainstalovat a spustit,
-> odeslání tržby na něm ale ještě ověřené není. Nejdřív ji proto vyzkoušejte v Testovacím režimu.
+> (AltStore ho obnovuje sám přes Wi-Fi). Verze pro iOS je čerstvá: na iPadu s iPadOS 26.5 prošlo odeslání
+> zkušební tržby, na iPhonu ji zatím nikdo nezkoušel. Nejdřív ji proto vyzkoušejte v Testovacím režimu.
 > **Když bude dost zájemců, rád zaplatím Apple a dám aplikaci do App Storu.**
 > Dejte vědět v [Issues](https://github.com/danielkrutis/EETfotak/issues).
 

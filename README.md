@@ -40,8 +40,8 @@ a zkontrolovat si ho může kdokoli.
   rozpozná text (OCR, přímo v telefonu). Aplikace v něm najde částku a čas,
   vy je zkontrolujete a potvrdíte. Částku můžete zadat i ručně bez focení.
 - **Odeslání do EET 2.0.** Aplikace datovou zprávu podepíše vaším certifikátem
-  od Finanční správy a odešle ji na její server. Zpátky dostane FIK
-  (fiskální identifikační kód).
+  od Finanční správy a odešle ji na její server. Zpátky dostane POK
+  (kód, kterým Finanční správa potvrzuje přijetí tržby).
 - **Offline fronta.** Když nejde internet nebo server EET neodpovídá, tržba se
   uloží do fronty v telefonu a odešle se sama, jakmile se spojení obnoví.
   Pokud ve frontě něco leží déle než 48 hodin, aplikace vás varuje.
@@ -123,7 +123,7 @@ Tato část je pro ty, kdo chtějí vědět víc. K používání ji číst nemu
       │  podpis RSA-SHA256 soukromým klíčem z vašeho .p12
       │  (Android: java.security / iOS: Security.framework – v telefonu)
       ▼
- HTTPS ──► server Finanční správy ──► FIK zpět
+ HTTPS ──► server Finanční správy ──► POK zpět
       │
       └── nejde to? ──► fronta v SQLite v telefonu ──► opakování později
 ```
@@ -135,7 +135,7 @@ Tato část je pro ty, kdo chtějí vědět víc. K používání ji číst nemu
 | Certifikát `.p12` | kopie v soukromé složce aplikace, kam jiné aplikace nemají přístup |
 | Heslo k certifikátu, heslo k SMTP | `flutter_secure_storage` → Android Keystore / iOS Keychain |
 | Nastavení (firma, účet pro QR, e-mail…) | soukromé nastavení aplikace (SharedPreferences / NSUserDefaults) |
-| Tržby, FIKy, fronta | SQLite databáze v soukromé složce aplikace |
+| Tržby, kódy POK, fronta | SQLite databáze v soukromé složce aplikace |
 
 Když aplikaci odinstalujete, zmizí i data. **Oficiální evidence tržeb je na
 portálu Finanční správy**, proto ho občas zkontrolujte.
@@ -200,8 +200,9 @@ Pro bezplatný hobby projekt to zatím neplatíme. Pro vás to znamená:
 - **Podpis s bezplatným Apple ID platí jen 7 dní.** Pak aplikace přestane
   startovat a je potřeba ji podepsat znovu. AltStore to dělá sám na pozadí,
   když je počítač zapnutý a ve stejné Wi-Fi. Data v aplikaci zůstávají.
-- **Verze pro iOS je zatím málo vyzkoušená.** Na iPadu s iPadOS 26.5 jde
-  nainstalovat a spustit, odeslání tržby na něm ale ještě ověřené není.
+- **Verze pro iOS je zatím málo vyzkoušená.** Na iPadu s iPadOS 26.5
+  prošlo odeslání zkušební tržby na testovací server, na iPhonu ji zatím
+  nikdo nezkoušel.
 
 > 🍏 **Když bude dost zájemců, rád zaplatím Apple a dám aplikaci do App Storu.**
 > Pak se bude instalovat normálně jedním ťuknutím. Jestli o to stojíte, dejte
@@ -228,7 +229,7 @@ Na stránce [Releases](../../releases/latest) je **nepodepsaný** balíček
    že svému Apple ID jako vývojáři důvěřujete. Na iOS 16 a novějších ještě
    zapněte *Nastavení → Soukromí a zabezpečení → Režim pro vývojáře*.
 5. V aplikaci zapněte v Nastavení **Testovací režim** a zkuste odeslat
-   zkušební tržbu. Když se objeví FIK, funguje všechno včetně podpisu.
+   zkušební tržbu. Když se objeví POK, funguje všechno včetně podpisu.
 6. Po 7 dnech: AltStore podpis obnoví sám. Se Sideloadly stačí zopakovat
    krok 2 (přes Wi-Fi, bez kabelu).
 
@@ -304,9 +305,9 @@ Píšeme je otevřeně, ať víte, do čeho jdete:
 
 - **Elektronický podpis v odpovědi serveru EET se zatím neověřuje.** Aplikace
   spoléhá na to, že HTTPS spojení (ověřené systémem telefonu) vede opravdu na
-  server Finanční správy, a FIK z odpovědi uloží tak, jak přišel.
-- **Verze pro iPhone a iPad je zatím málo vyzkoušená.** Na iPadu jde spustit,
-  odeslání tržby ověřené není a na iPhonu ji zatím nikdo nezkoušel. Sestavuje
+  server Finanční správy, a POK z odpovědi uloží tak, jak přišel.
+- **Verze pro iPhone a iPad je zatím málo vyzkoušená.** Na iPadu
+  prošlo odeslání zkušební tržby, na iPhonu ji zatím nikdo nezkoušel. Sestavuje
   se na Codemagicu podle souboru [`codemagic.yaml`](codemagic.yaml). Uvítáme
   zpětnou vazbu.
 - **OCR se může splést**, hlavně u zmačkaných nebo vybledlých účtenek. Proto
