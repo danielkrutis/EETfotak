@@ -1,0 +1,32 @@
+# Náhradní sestavení pro iOS na Codemagicu (když GitHub nemá volné Macy).
+# Spouští se jen ručně. Výsledek je nepodepsaná IPA, stejná jako z GitHub Actions.
+workflows:
+  ios-nepodepsane:
+    name: iOS bez podpisu
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: 3.29.3
+      xcode: 16.4
+      cocoapods: default
+      vars:
+        VERZE: v1.0.0
+    scripts:
+      - name: Závislosti
+        script: flutter pub get
+      - name: Testy
+        script: flutter test
+      - name: Sestavení bez podpisu
+        script: flutter build ios --release --no-codesign
+      - name: Zabalit IPA
+        script: |
+          set -e
+          mkdir -p out/Payload
+          cp -R build/ios/iphoneos/Runner.app out/Payload/
+          cd out
+          zip -qr "EET-Fotak-${VERZE}-ios-nepodepsane.ipa" Payload
+          rm -rf Payload
+          shasum -a 256 *.ipa > SHA256SUMS-ios.txt
+    artifacts:
+      - out/*.ipa
+      - out/SHA256SUMS-ios.txt
