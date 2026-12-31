@@ -12,8 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       mac:
-        description: 'Mac pro iOS build (když je macos-15 přetížený, zkus macos-26)'
+        description: 'Mac pro iOS build (když je macos-15 přetížený, zkus macos-15-intel)'
         default: macos-15
+      verze:
+        description: 'Připojit IPA k existujícímu vydání (např. v1.0.0); prázdné = jen artefakt ke stažení'
+        default: ''
 
 permissions:
   contents: write
@@ -90,6 +93,8 @@ jobs:
     runs-on: ${{ inputs.mac || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.verze || github.ref }}
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -103,7 +108,7 @@ jobs:
           mkdir -p out/Payload
           cp -R build/ios/iphoneos/Runner.app out/Payload/
           cd out
-          V="${GITHUB_REF_NAME}"
+          V="${{ inputs.verze || github.ref_name }}"
           zip -qr "EET-Fotak-${V}-ios-nepodepsane.ipa" Payload
           rm -rf Payload
           shasum -a 256 *.ipa > SHA256SUMS-ios.txt
@@ -112,10 +117,11 @@ jobs:
           name: ios
           path: out/*
       - name: Přidat do vydání
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.verze != ''
         uses: softprops/action-gh-release@v2
         with:
-          name: EET Foťák ${{ github.ref_name }}
+          tag_name: ${{ inputs.verze || github.ref_name }}
+          name: EET Foťák ${{ inputs.verze || github.ref_name }}
           body_path: .github/release-notes.md
           files: out/*
 
