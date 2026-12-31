@@ -180,7 +180,7 @@ portálu Finanční správy**, proto ho občas zkontrolujte.
 `SHA256SUMS-android.txt`. Kontrolní součet staženého souboru zjistíte na
 Windows příkazem `certutil -hashfile soubor.apk SHA256`, na Linuxu nebo Macu
 příkazem `sha256sum`. Musí se shodovat se součtem v tomto souboru.
-Balíčky veřejně sestavuje GitHub Actions přímo z tohoto kódu, viz
+Balíčky pro Android veřejně sestavuje GitHub Actions přímo z tohoto kódu, viz
 [`.github/workflows/release.yml`](.github/workflows/release.yml). Záznam
 každého sestavení je veřejně vidět v záložce *Actions*.
 
@@ -200,7 +200,8 @@ Pro bezplatný hobby projekt to zatím neplatíme. Pro vás to znamená:
 - **Podpis s bezplatným Apple ID platí jen 7 dní.** Pak aplikace přestane
   startovat a je potřeba ji podepsat znovu. AltStore to dělá sám na pozadí,
   když je počítač zapnutý a ve stejné Wi-Fi. Data v aplikaci zůstávají.
-- **Verze pro iOS zatím nebyla vyzkoušená na skutečném zařízení.**
+- **Verze pro iOS je zatím málo vyzkoušená.** Na iPadu s iPadOS 26.5 jde
+  nainstalovat a spustit, odeslání tržby na něm ale ještě ověřené není.
 
 > 🍏 **Když bude dost zájemců, rád zaplatím Apple a dám aplikaci do App Storu.**
 > Pak se bude instalovat normálně jedním ťuknutím. Jestli o to stojíte, dejte
@@ -304,8 +305,9 @@ Píšeme je otevřeně, ať víte, do čeho jdete:
 - **Elektronický podpis v odpovědi serveru EET se zatím neověřuje.** Aplikace
   spoléhá na to, že HTTPS spojení (ověřené systémem telefonu) vede opravdu na
   server Finanční správy, a FIK z odpovědi uloží tak, jak přišel.
-- **Verze pro iPhone zatím nebyla vyzkoušená na skutečném zařízení.**
-  Sestavuje se automaticky na GitHubu, ale autoři iPhone nemají. Uvítáme
+- **Verze pro iPhone a iPad je zatím málo vyzkoušená.** Na iPadu jde spustit,
+  odeslání tržby ověřené není a na iPhonu ji zatím nikdo nezkoušel. Sestavuje
+  se na Codemagicu podle souboru [`codemagic.yaml`](codemagic.yaml). Uvítáme
   zpětnou vazbu.
 - **OCR se může splést**, hlavně u zmačkaných nebo vybledlých účtenek. Proto
   částku vždy potvrzujete vy.

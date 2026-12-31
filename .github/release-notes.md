@@ -7,16 +7,16 @@
   [Návod k instalaci](https://github.com/danielkrutis/EETfotak#instalace-na-android)
 - **iPhone / iPad:** `EET-Fotak-…-ios-nepodepsane.ipa` se instaluje přes AltStore nebo Sideloadly,
   [návod je v README](https://github.com/danielkrutis/EETfotak#instalace-na-iphone).
-  Pokud tu balíček pro iOS ještě není, sestavuje se. Na Macy na GitHubu se občas čeká.
 
 > 🍏 **Na iPhonu je to zatím otrava:** bez placeného účtu u Applu (99 USD ročně) není možná
 > normální instalace. Poprvé potřebujete počítač a kabel a podpis platí jen 7 dní
-> (AltStore ho obnovuje sám přes Wi-Fi). Verze pro iOS navíc zatím nebyla vyzkoušená na skutečném zařízení.
+> (AltStore ho obnovuje sám přes Wi-Fi). Verze pro iOS je čerstvá: na iPadu s iPadOS 26.5 jde nainstalovat a spustit,
+> odeslání tržby na něm ale ještě ověřené není. Nejdřív ji proto vyzkoušejte v Testovacím režimu.
 > **Když bude dost zájemců, rád zaplatím Apple a dám aplikaci do App Storu.**
 > Dejte vědět v [Issues](https://github.com/danielkrutis/EETfotak/issues).
 
 Než začnete naostro, vyzkoušejte si aplikaci v **Testovacím režimu** (Nastavení). Odesílá na testovací server Finanční správy a nic se neeviduje.
 
-Kontrolní součty SHA-256 jsou v souborech `SHA256SUMS-*.txt`. Všechny balíčky sestavil GitHub Actions přímo z tohoto zdrojového kódu.
+Kontrolní součty SHA-256 jsou v souborech `SHA256SUMS-*.txt`. Balíčky jsou sestavené přímo z tohoto zdrojového kódu: Android na GitHub Actions, iOS na Codemagicu.
 
 ⚠️ Používáte na vlastní odpovědnost, bez záruky. Za evidenci tržeb odpovídá podnikatel.
